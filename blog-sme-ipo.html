@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);background:rgba(251,251,253,.8);border-bottom:1px solid rgba(0,0,0,.08)}
 nav .in{max-width:980px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.tabs{display:flex;gap:28px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}
 .tab{font-size:12.5px;color:rgba(29,29,31,.8)}
 .tab.on{color:var(--ink);font-weight:600}
 .wrap{max-width:680px;margin:0 auto;padding:0 22px}
@@ -81,11 +81,14 @@ footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-con
 </head>
 <body>
 <nav><div class="in">
-  <div class="logo"><a href="index.html">Rishabh Jain</a></div>
+  <div class="logo"><a href="index.html">rishabhjainspeaks</a></div>
   <div class="tabs">
     <a class="tab" href="index.html">Home</a>
+    <a class="tab" href="index.html#seminars">Seminars</a>
+    <a class="tab" href="mentorship.html">Mentorship</a>
     <a class="tab on" href="blog.html">Blog</a>
-    <a class="tab" href="contact.html">Get in touch</a>
+    <a class="tab" href="pdf-studio.html">Tools</a>
+    <a class="tab" href="contact.html">Contact</a>
   </div>
 </div></nav>
 
@@ -154,6 +157,6 @@ footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-con
   </article>
 </div>
 
-<footer><div class="in"><div>© 2026 Rishabh Jain</div><div>Love what you do, do what you love.</div></div></footer>
+<footer><div class="in"><div>© 2026 Rishabh Jain</div><div>@rishabhjainspeaks · YouTube · LinkedIn · Instagram</div></div></footer>
 </body>
 </html>
