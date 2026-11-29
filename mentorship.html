@@ -70,6 +70,7 @@ h1{font-size:clamp(42px,7.5vw,68px);font-weight:700;letter-spacing:-.03em;line-h
 .devnote b{color:var(--ink);font-weight:600}
 footer{border-top:1px solid var(--line);padding:26px 0;background:var(--bg2)}
 footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray)}
+@media(max-width:640px){nav .tabs{gap:16px;overflow-x:auto;white-space:nowrap}nav .logo{display:none}}
 </style>
 </head>
 <body>
@@ -78,8 +79,9 @@ footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-con
   <div class="logo"><a href="index.html">Rishabh Jain</a></div>
   <div class="tabs">
     <a class="tab" href="index.html">Home</a>
-    <a class="tab on" href="mentorship.html">Mentorship</a>
+    <span class="tab on">Mentorship</span>
     <a class="tab" href="blog.html">Blog</a>
+    <a class="tab" href="jobs.html">CA Jobs</a>
     <a class="tab" href="pdf-studio.html">Tools</a>
     <a class="tab" href="contact.html">Get in touch</a>
   </div>
