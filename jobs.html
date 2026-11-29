@@ -57,6 +57,9 @@ h1{font-size:clamp(40px,7vw,60px);font-weight:700;letter-spacing:-.028em;line-he
 .job .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
 .apply{background:var(--blue);color:#fff;font-size:14px;font-weight:600;padding:9px 20px;border-radius:980px;transition:.2s}
 .apply:hover{background:#0055b0}
+.paused{background:#fff;border-radius:22px;padding:56px 32px;text-align:center}
+.paused h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.paused p{font-size:17px;color:var(--gray);max-width:520px;margin:0 auto 22px}
 .empty{grid-column:1/-1;background:#fff;border-radius:22px;padding:40px;text-align:center;color:var(--gray)}
 .skel{background:#fff;border-radius:22px;height:150px;opacity:.6}
 
@@ -89,21 +92,15 @@ footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-con
 <div class="hero">
   <div class="kicker">CA Jobs</div>
   <h1>Your next CA role.</h1>
-  <p class="sub">Live openings for Chartered Accountants, fresher and experienced, at 100 top companies in India. Updated every time you visit.</p>
+  <p class="sub">Live openings for Chartered Accountants, fresher and experienced, at 100 top companies in India. Coming back soon.</p>
 </div>
 
 <div class="board"><div class="wrap">
-  <div class="controls">
-    <input id="q" type="search" placeholder="Search company, role or city" aria-label="Search jobs"/>
-    <button class="chip on" data-level="All">All</button>
-    <button class="chip" data-level="Fresher">Fresher</button>
-    <button class="chip" data-level="Experienced">Experienced</button>
+  <div class="paused">
+    <h3>Live jobs are coming back soon.</h3>
+    <p>We're finalising our listing partnership so every opening shown here is sourced the right way. In the meantime, mentorship is open.</p>
+    <a class="btn" href="mentorship.html">Explore mentorship</a>
   </div>
-  <div class="meta" id="meta">Loading latest openings…</div>
-  <div class="list" id="list">
-    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
-  </div>
-  <p class="note">Jobs by <a href="https://www.careerjet.co.in" target="_blank" rel="noopener">Careerjet</a>. Apply opens the original listing in a new tab. Not affiliated with these employers; always verify the opening on the company's official careers page.</p>
 </div></div>
 
 <div class="cta">
@@ -114,48 +111,6 @@ footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-con
 
 <footer><div class="in"><div>© 2026 Rishabh Jain</div><div>rishabhjainspeaks.com</div></div></footer>
 
-<script>
-const JOBS_API = "https://rjs-ca-jobs.carishabhjain79.workers.dev/jobs";
-let ALL = [], level = "All";
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ago = d => {
-  const days = Math.round((Date.now() - new Date(d + "T00:00:00")) / 86400000);
-  return days <= 0 ? "Today" : days === 1 ? "Yesterday" : days < 30 ? `${days} days ago` : new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-};
 
-const PALETTE=["#0066cc","#1d7d46","#9a5b00","#7a3ea8","#c2410c","#0f766e","#b42318","#334155"];
-const color=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length]};
-const initials=n=>{const w=n.replace(/[^A-Za-z0-9& ]/g," ").split(/\s+/).filter(x=>x&&!/^(and|of|the|&)$/i.test(x));
-  if(w.length===1)return esc(w[0].slice(0,w[0].length<=4&&w[0]===w[0].toUpperCase()?4:2).toUpperCase());
-  return esc((w[0][0]+w[1][0]).toUpperCase());};
-
-function render(){
-  const q = $("#q").value.trim().toLowerCase();
-  const rows = ALL.filter(j => (level === "All" || j.level === level) &&
-    (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q)));
-  $("#list").innerHTML = rows.length ? rows.map(j => `
-    <article class="job">
-      <div class="co"><span class="mono${initials(j.company).length>2?' sm':''}" style="background:${color(j.company)}">${initials(j.company)}</span>${esc(j.company)}</div>
-      <h3>${esc(j.title)}</h3>
-      <div class="facts"><span>📍 ${esc(j.location)}</span><span class="tag ${esc(j.level)}">${esc(j.level)}</span></div>
-      <div class="row">
-        <span class="facts">Posted ${ago(j.posted)}</span>
-        <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener nofollow">Apply ↗</a>
-      </div>
-    </article>`).join("")
-    : `<div class="empty">No matching openings right now. Try another search, or check back tomorrow.</div>`;
-  $("#meta").textContent = `${rows.length} opening${rows.length === 1 ? "" : "s"}`;
-}
-
-document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); level = b.dataset.level; render();
-});
-$("#q").oninput = render;
-
-fetch(JOBS_API).then(r => r.json()).then(d => { ALL = d.jobs || []; render(); })
-  .catch(() => { $("#meta").textContent = ""; $("#list").innerHTML = `<div class="empty">Couldn't load jobs right now. Please refresh in a minute.</div>`; });
-</script>
 </body>
 </html>

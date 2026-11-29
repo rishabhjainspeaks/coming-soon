@@ -232,23 +232,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;background:var(--bg2);tex
     <a class="mbtn ghost" href="contact.html">Get in touch</a>
   </div>
 </div></div>
-<div class="jobsec"><div class="wrap">
-  <div class="m-kicker">CA Jobs</div>
-  <h2>Latest CA openings.</h2>
-  <p class="lead">Live roles for Chartered Accountants, fresher and experienced, at 100 top companies in India.</p>
-  <div class="jgrid" id="jgrid"><div class="jskel"></div><div class="jskel"></div><div class="jskel"></div><div class="jskel"></div></div>
-  <div style="text-align:center"><a class="mbtn" href="jobs.html">View all CA jobs</a></div>
-</div></div>
-<script>
-fetch("https://rjs-ca-jobs.carishabhjain79.workers.dev/jobs").then(r=>r.json()).then(d=>{
-  const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const P=["#0066cc","#1d7d46","#9a5b00","#7a3ea8","#c2410c","#0f766e","#b42318","#334155"];
-  const col=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return P[h%P.length]};
-  const ini=n=>{const w=n.replace(/[^A-Za-z0-9& ]/g," ").split(/\s+/).filter(x=>x&&!/^(and|of|the|&)$/i.test(x));return e(w.length===1?w[0].slice(0,w[0].length<=4&&w[0]===w[0].toUpperCase()?4:2).toUpperCase():(w[0][0]+w[1][0]).toUpperCase())};
-  const jobs=(d.jobs||[]).slice(0,4), g=document.getElementById("jgrid");
-  g.innerHTML=jobs.length?jobs.map(j=>`<a class="jcard" href="jobs.html"><div class="co"><span class="mono${ini(j.company).length>2?' sm':''}" style="background:${col(j.company)}">${ini(j.company)}</span>${e(j.company)}</div><h3>${e(j.title)}</h3><p>${e(j.location)} · ${e(j.level)}</p></a>`).join(""):`<a class="jcard" href="jobs.html" style="grid-column:1/-1;text-align:center"><h3>See all current CA openings</h3><p>Fresh roles at 100 top companies</p></a>`;
-}).catch(()=>{document.getElementById("jgrid").style.display="none"});
-</script>
 <footer>© 2026 Rishabh Jain · rishabhjainspeaks.com</footer>
 </body>
 </html>
