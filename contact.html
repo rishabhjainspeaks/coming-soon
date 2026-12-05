@@ -83,5 +83,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 </div>
 
 <footer><div class="wrap"><div>© 2026 Rishabh Jain</div><div>rishabhjainspeaks.com</div></div></footer>
+<script>
+// Prefill message when arriving from a "Book this talk" / "Invite me to speak" button
+(function(){const t=new URLSearchParams(location.search).get("topic");const m=document.querySelector('textarea[name="message"]');
+if(t&&m&&!m.value){m.value=(t==="Invite Rishabh to speak"?"I'd like to invite Rishabh to speak at ":"I'd like to book the talk \""+t+"\" for ");m.focus();}})();
+</script>
 </body>
 </html>
