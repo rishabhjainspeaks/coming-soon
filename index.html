@@ -188,7 +188,7 @@ nav .in{max-width:1100px;margin:0 auto;padding:0 22px;height:52px;display:flex;a
 @keyframes up{to{opacity:1;transform:none}}
 .hero .lead{max-width:540px;margin-bottom:32px;opacity:0;animation:up .9s .6s forwards}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up .9s .75s forwards}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.12);animation:float 7s ease-in-out infinite}
+.portrait{position:relative;width:100%;height:auto;aspect-ratio:1/1.05;object-fit:cover;object-position:55% 30%;border-radius:32px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.12);animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .badge{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.12);font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;animation:float 6s ease-in-out infinite}
 .badge b{font-size:20px}
@@ -212,7 +212,9 @@ nav .in{max-width:1100px;margin:0 auto;padding:0 22px;height:52px;display:flex;a
 .talks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .talk{background:var(--bg2);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .talk:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 24px 60px rgba(0,0,0,.10)}
-.talk .ph{aspect-ratio:16/11}
+.talk .tph{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;transition:transform .6s}
+.talk:hover .tph{transform:scale(1.05)}
+.talk{isolation:isolate}
 .talk .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
 .talk .for{font-size:12.5px;font-weight:700;color:var(--accent)}
 .talk h3{font-size:23px;font-weight:800;letter-spacing:-.02em}
@@ -222,10 +224,11 @@ nav .in{max-width:1100px;margin:0 auto;padding:0 22px;height:52px;display:flex;a
 
 /* GALLERY marquee */
 .gal{padding:0 0 100px;overflow:hidden}
-.track{display:flex;gap:16px;width:max-content;animation:slide 40s linear infinite}
+.track{display:flex;align-items:flex-start;gap:16px;width:max-content;animation:slide 40s linear infinite}
 .gal:hover .track{animation-play-state:paused}
-.track .ph{width:300px;height:220px;border-radius:24px;flex-shrink:0}
-.track .ph:nth-child(odd){height:260px}
+.track img{height:280px;width:auto;border-radius:24px;flex-shrink:0;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.track img:nth-child(even){height:240px;margin-top:20px}
+@media(max-width:640px){.track img{height:200px}.track img:nth-child(even){height:170px;margin-top:15px}}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* VIDEO */
@@ -311,8 +314,7 @@ footer a{color:var(--gray)}
       </div>
     </div>
     <div style="position:relative">
-      <!-- PHOTO: replace this div with <img class="portrait" src="images/rishabh-hero.jpg" alt="Rishabh Jain speaking"/> -->
-      <div class="portrait ph"><span>Your portrait here</span></div>
+      <img class="portrait" src="images/rishabh-hero.jpg" alt="Rishabh Jain speaking at a seminar" width="1000" height="902"/>
       <div class="badge b1">🎤 <span><b>1,500+</b><br/>students reached</span></div>
       <div class="badge b2">🤖 AI · Careers · Interviews</div>
     </div>
@@ -335,7 +337,7 @@ footer a{color:var(--gray)}
   </div>
   <div class="talks">
     <div class="talk rv">
-      <div class="ph"><span>Photo: AI session</span></div>
+      <img class="tph" src="images/talk-ai.jpg" alt="Rishabh speaking at a college podium" loading="lazy"/>
       <div class="body">
         <div class="for">For colleges, CA firms &amp; ICAI branches</div>
         <h3>AI for the Real World</h3>
@@ -344,7 +346,7 @@ footer a{color:var(--gray)}
       </div>
     </div>
     <div class="talk rv">
-      <div class="ph"><span>Photo: college session</span></div>
+      <img class="tph" src="images/talk-corporate.jpg" alt="Rishabh presenting a resume checklist to college students" loading="lazy"/>
       <div class="body">
         <div class="for">For colleges</div>
         <h3>Corporate Ready</h3>
@@ -353,7 +355,7 @@ footer a{color:var(--gray)}
       </div>
     </div>
     <div class="talk rv">
-      <div class="ph"><span>Photo: school session</span></div>
+      <img class="tph" src="images/talk-school.jpg" alt="Rishabh at an ICAI career counselling programme in a school" loading="lazy"/>
       <div class="body">
         <div class="for">For schools · Class XI–XII</div>
         <h3>Your CA Journey</h3>
@@ -367,8 +369,8 @@ footer a{color:var(--gray)}
 <!-- GALLERY -->
 <section class="gal" aria-label="Photos from talks">
   <div class="track">
-    <div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div>
-    <div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div><div class="ph"><span>Talk photo</span></div>
+    <img src="images/g1.jpg" alt="ICAI career counselling programme at a school" loading="lazy"/><img src="images/g5.jpg" alt="College seminar on job search" loading="lazy"/><img src="images/g3.jpg" alt="Interactive session with school students" loading="lazy"/><img src="images/g6.jpg" alt="Felicitated at the ICAI Ahmedabad Branch" loading="lazy"/><img src="images/g4.jpg" alt="Engaging students during a career session" loading="lazy"/>
+    <img src="images/g1.jpg" alt="" aria-hidden="true" loading="lazy"/><img src="images/g5.jpg" alt="" aria-hidden="true" loading="lazy"/><img src="images/g3.jpg" alt="" aria-hidden="true" loading="lazy"/><img src="images/g6.jpg" alt="" aria-hidden="true" loading="lazy"/><img src="images/g4.jpg" alt="" aria-hidden="true" loading="lazy"/>
   </div>
 </section>
 
@@ -403,8 +405,8 @@ footer a{color:var(--gray)}
 <section class="where">
   <div class="lbl">Where I've spoken</div>
   <div class="names">
-    <span>ICAI Bikaner Branch</span><span>·</span><span>SICASA Kottayam</span><span>·</span><span>Colleges &amp; schools across 7 cities</span><span>·</span>
-    <span>ICAI Bikaner Branch</span><span>·</span><span>SICASA Kottayam</span><span>·</span><span>Colleges &amp; schools across 7 cities</span><span>·</span>
+    <span>ICAI Ahmedabad Branch</span><span>·</span><span>ICAI Bikaner Branch</span><span>·</span><span>SICASA Kottayam</span><span>·</span><span>ICAI Career Counselling Programme, Bhilwara</span><span>·</span><span>Colleges in Mumbai</span><span>·</span>
+    <span>ICAI Ahmedabad Branch</span><span>·</span><span>ICAI Bikaner Branch</span><span>·</span><span>SICASA Kottayam</span><span>·</span><span>ICAI Career Counselling Programme, Bhilwara</span><span>·</span><span>Colleges in Mumbai</span><span>·</span>
   </div>
 </section>
 
@@ -431,7 +433,7 @@ footer a{color:var(--gray)}
       <div class="go">Explore mentorship →</div>
     </a>
     <a class="card2 rv" href="team.html">
-      <div class="faces"><div class="ini">RJ</div><img src="images/harini.jpg" alt="Harini Venkat"/></div>
+      <div class="faces"><img src="images/rishabh.jpg" alt="Rishabh Jain"/><img src="images/harini.jpg" alt="Harini Venkat"/></div>
       <h3>Meet the team.</h3>
       <p>The people behind the talks, the content and the outreach.</p>
       <div class="go">See the team →</div>
