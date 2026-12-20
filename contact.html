@@ -33,7 +33,7 @@ nav .in{max-width:980px;margin:0 auto;padding:0 22px;height:48px;display:flex;al
 h1{font-size:clamp(44px,7.5vw,64px);font-weight:700;letter-spacing:-.028em;line-height:1.04;margin-bottom:18px}
 .sub{font-size:clamp(19px,2.6vw,24px);color:var(--gray);font-weight:400;letter-spacing:-.01em;max-width:600px;margin:0 auto}
 
-.form{max-width:520px;margin:48px auto 0;text-align:left;padding-bottom:60px}
+.form{max-width:520px;margin:0 auto;text-align:left;padding-bottom:60px}
 .fl{margin-bottom:14px}
 .fl input,.fl textarea{width:100%;padding:14px 16px;font-size:16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;background:var(--bg);color:var(--ink)}
 .fl input:focus,.fl textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,204,.15)}
@@ -48,15 +48,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;background:var(--bg2)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray)}
 @media(max-width:640px){nav .tabs{gap:16px;overflow-x:auto;white-space:nowrap}nav .logo{display:none}}
 footer .soc{display:flex;gap:16px;align-items:center}footer .soc a{display:inline-flex;color:var(--gray);transition:color .2s,transform .2s}footer .soc a:hover{color:var(--ink);transform:translateY(-2px)}footer .soc svg{width:24px;height:24px;fill:currentColor}footer .soc{gap:20px}footer .soc a[aria-label="LinkedIn"]{color:#0A66C2}footer .soc a[aria-label="Instagram"]{color:#E1306C}footer .soc a[aria-label="YouTube"]{color:#FF0000}footer .soc a[aria-label="Substack"]{color:#FF6719}footer .soc a[aria-label="Google Maps"]{color:#EA4335}footer .soc a:hover{color:inherit;opacity:.75}
-
-.pho{position:relative;color:#fff;background:#111 var(--bgimg) var(--bgpos,center 35%)/cover no-repeat;isolation:isolate}
-.pho::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.78) 100%);z-index:-1}
-.pho h1,.pho .kicker,.pho .sub,.pho .lead{color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.pho .kicker{opacity:.85}
-.pho .btn.alt{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.1)}
-.hero.pho.band{max-width:none;margin:0;padding:130px 22px 100px}
-.pho .blob{display:none}.pho .badge,.pho .badge *{color:#1d1d1f!important;text-shadow:none!important}.pho::before{background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.82) 100%)}
-.pho .btn.pri{background:#fff;color:#1d1d1f}.pho .btn.pri:hover{background:#f0f0f0}
 </style>
 </head>
 <body>
@@ -74,7 +65,7 @@ footer .soc{display:flex;gap:16px;align-items:center}footer .soc a{display:inlin
   </div>
 </div></nav>
 
-<div class="hero pho band" style="--bgimg:url(images/g4.jpg); --bgpos:center 22%">
+<div class="hero">
   <div class="kicker">Get in touch</div>
   <h1>Let's talk.</h1>
   <p class="sub">Seminar, webinar invitations, mentorship, or just a good conversation.</p>
