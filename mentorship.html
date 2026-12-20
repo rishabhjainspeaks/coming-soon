@@ -72,6 +72,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;background:var(--bg2)}
 footer .in{max-width:980px;margin:0 auto;padding:0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray)}
 @media(max-width:640px){nav .tabs{gap:16px;overflow-x:auto;white-space:nowrap}nav .logo{display:none}}
 footer .soc{display:flex;gap:16px;align-items:center}footer .soc a{display:inline-flex;color:var(--gray);transition:color .2s,transform .2s}footer .soc a:hover{color:var(--ink);transform:translateY(-2px)}footer .soc svg{width:24px;height:24px;fill:currentColor}footer .soc{gap:20px}footer .soc a[aria-label="LinkedIn"]{color:#0A66C2}footer .soc a[aria-label="Instagram"]{color:#E1306C}footer .soc a[aria-label="YouTube"]{color:#FF0000}footer .soc a[aria-label="Substack"]{color:#FF6719}footer .soc a[aria-label="Google Maps"]{color:#EA4335}footer .soc a:hover{color:inherit;opacity:.75}
+
+.pho{position:relative;color:#fff;background:#111 var(--bgimg) var(--bgpos,center 35%)/cover no-repeat;isolation:isolate}
+.pho::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.78) 100%);z-index:-1}
+.pho h1,.pho .kicker,.pho .sub,.pho .lead{color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.pho .kicker{opacity:.85}
+.pho .btn.alt{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.1)}
+.hero.pho.band{max-width:none;margin:0;padding:130px 22px 100px}
+.pho .blob{display:none}.pho .badge,.pho .badge *{color:#1d1d1f!important;text-shadow:none!important}.pho::before{background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.82) 100%)}
+.pho .btn.pri{background:#fff;color:#1d1d1f}.pho .btn.pri:hover{background:#f0f0f0}
 </style>
 </head>
 <body>
@@ -90,7 +99,7 @@ footer .soc{display:flex;gap:16px;align-items:center}footer .soc a{display:inlin
   </div>
 </div></nav>
 
-<div class="hero">
+<div class="hero pho band" style="--bgimg:url(images/talk-ai.jpg)">
   <div class="kicker">Mentorship</div>
   <h1>The attempt is not the identity.</h1>
   <p class="sub">Psychology, accountability and a plan you will actually follow. For CA students in the hardest phase of the journey.</p>
